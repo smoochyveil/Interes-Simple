@@ -1,90 +1,117 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:InteresSimple.Maui.ViewModels"
              x:Class="InteresSimple.Maui.Views.MainPage"
-             Title="Interes Simple"
+             Title="Interés Simple"
              BackgroundColor="White">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
 
     <Grid
         RowDefinitions="*, *, *"
         ColumnDefinitions="*"
-        Padding="12"
-        >
+        Padding="12">
+
         <Border
             Grid.Column="0"
             Grid.Row="0"
             BackgroundColor="White">
+
             <Grid
-                RowDefinitions="*, * ,*"
-                ColumnDefinitions="*, *"
+                RowDefinitions="*, *, *"
+                ColumnDefinitions="Auto, *"
                 Padding="6">
+
                 <Label
                     Grid.Column="0"
                     Grid.Row="0"
-                    Text="1"/>
+                    Text="Monto inicial:"
+                    TextColor="Black"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"/>
                 <Entry
                     Grid.Column="1"
-                    Grid.Row="0"/>
+                    Grid.Row="0"
+                    BackgroundColor="GhostWhite"
+                    TextColor="Black"
+                    Text="{Binding MontoInicial}"/>
 
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="1"
+                    Text="Tasa de interés (%):"
+                    TextColor="Black"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"/>
+                <Entry
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    BackgroundColor="GhostWhite"
+                    TextColor="Black"
+                    Text="{Binding TasaInteres}"/>
 
-
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="2"
+                    Text="Duración en años:"
+                    TextColor="Black"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"/>
+                <Entry
+                    Grid.Column="1"
+                    Grid.Row="2"
+                    BackgroundColor="GhostWhite"
+                    TextColor="Black"
+                    Text="{Binding DuracionAños}"/>
             </Grid>
-            
-            
-            
-            
-            
         </Border>
+
         <HorizontalStackLayout
             Grid.Column="0"
             Grid.Row="1"
             Spacing="25"
-            Padding="30,0"
             HorizontalOptions="Center"
             VerticalOptions="Center">
             <Button
                 Text="Calcular"
                 BackgroundColor="BlueViolet"
-                TextColor="White"/>
+                TextColor="White"
+                Command="{Binding CalcularCommand}"/>
             <Button
                 Text="Limpiar"
                 BackgroundColor="BlueViolet"
-                TextColor="White"/>
-
-
+                TextColor="White"
+                Command="{Binding LimpiarCommand}"/>
         </HorizontalStackLayout>
 
         <Border
-            
             Grid.Column="0"
             Grid.Row="2"
             BackgroundColor="WhiteSmoke">
             <VerticalStackLayout
                 Padding="8,16">
                 <Label
-                    Text="Importe del interes anual: "
+                    Text="Importe del interés anual:"
                     TextColor="Black"/>
                 <Label
-                    Text="$6.000.00"
+                    Text="{Binding InteresDelPeriodo}"
                     TextColor="Black"
+                    FontAttributes="Bold"
                     HorizontalOptions="Center"
                     Padding="6"/>
                 <Label
-                    Text="Importe del pretamo al final del periodo"
+                    Text="Importe total del préstamo al final del periodo:"
                     TextColor="Black"/>
                 <Label
-                    Text="$16.000.00"
+                    Text="{Binding ImporteTotal}"
                     TextColor="Black"
+                    FontAttributes="Bold"
                     HorizontalOptions="Center"
                     Padding="6"/>
             </VerticalStackLayout>
-
-
-
         </Border>
-        
-
-
     </Grid>
-    
 </ContentPage>
